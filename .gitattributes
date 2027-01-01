@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.sh   text eol=lf
+*.bat  text eol=crlf
+*.gpkg   binary
+*.sqlite binary
+*.qgz    binary
+*.png    binary

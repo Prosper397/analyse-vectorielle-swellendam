@@ -1,0 +1,43 @@
+# QGIS : sauvegardes et fichiers annexes
+*.qgz~
+*.qgs~
+*_attachments.zip
+*.aux.xml
+
+# SQLite / GeoPackage : fichiers temporaires
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.tmp.gpkg
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sauvegardes
+sauvegarde*/
+backup*/
+*.bak
+*.old
+*.orig
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+qgis-auth.db
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+*.log

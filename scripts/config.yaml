@@ -1,0 +1,36 @@
+# Paramètres de l'analyse vectorielle de Swellendam.
+# Les chemins sont relatifs à la racine du dépôt.
+
+seuils:
+  distance_route_m: 50          # critère 4 : route principale
+  distance_ecole_m: 1000        # critère 2 : école
+  distance_restaurant_m: 500    # critère 5 : restaurant
+  surface_min_m2: 100           # critère 3 : surface strictement supérieure
+
+traitement:
+  epsg: 32734                   # WGS 84 / UTM zone 34S (mètres)
+  ellipsoide: "EPSG:7030"       # WGS 84, utilisé par $area
+  segments_tampon: 5            # segments par quart de cercle
+  filtre_routes: >-
+    "highway" NOT IN ('footway','path','unclassified','track')
+    AND "highway" IS NOT NULL
+  filtre_residentiel: "\"landuse\" = 'residential'"
+
+chemins:
+  donnees: data/training_data.gpkg
+  landuse: data/landuse.sqlite
+  resultats: output/vector_analysis.gpkg
+  projet: output/vector_analysis.qgz
+  carte: output/carte_solution.png
+  carte_rapport: rapport/carte_solution.png
+  captures: docs/captures
+
+# Nombre d'entités attendu avec les seuils ci-dessus et les données fournies.
+# Si vous modifiez un seuil, un filtre ou les données, passez actif à false.
+controles:
+  actif: true
+  attendus:
+    routes_filtrees: 466
+    well_located_houses: 3285
+    houses_restaurants_500m: 1245
+    solution: 994
